@@ -1,0 +1,346 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // -------------------------------------------------------------------------
+    // Phase 3: Global Primitives
+    // -------------------------------------------------------------------------
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 3 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidEmail(email) {
+      return email is string && email.size() >= 5 && email.size() <= 160 && email.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$');
+    }
+
+    function isValidSlug(slug) {
+      return slug is string && slug.size() >= 2 && slug.size() <= 100 && slug.matches('^[a-z0-9\\-]+$');
+    }
+
+    // -------------------------------------------------------------------------
+    // Validation Blueprints
+    // -------------------------------------------------------------------------
+    function isValidOrganization(data) {
+      return data.keys().hasAll([
+        'id', 'ownerId', 'name', 'slug', 'tagline', 'description',
+        'website', 'accentColor', 'createdAt', 'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'id', 'ownerId', 'name', 'slug', 'tagline', 'description',
+        'website', 'accentColor', 'createdAt', 'updatedAt'
+      ])
+      && isValidId(data.id)
+      && data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128
+      && data.name is string && data.name.size() >= 2 && data.name.size() <= 100
+      && isValidSlug(data.slug)
+      && data.tagline is string && data.tagline.size() <= 160
+      && data.description is string && data.description.size() <= 1200
+      && data.website is string && data.website.size() <= 200
+      && data.accentColor in ['cobalt', 'emerald', 'charcoal', 'amber']
+      && data.createdAt is timestamp
+      && data.updatedAt is timestamp;
+    }
+
+    function isValidOrgPrivateSettings(data) {
+      return data.keys().hasAll(['ownerId', 'contactEmail', 'updatedAt'])
+      && data.keys().hasOnly(['ownerId', 'contactEmail', 'updatedAt'])
+      && data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128
+      && isValidEmail(data.contactEmail)
+      && data.updatedAt is timestamp;
+    }
+
+    function isValidEvent(data) {
+      return data.keys().hasAll([
+        'id', 'orgId', 'orgName', 'ownerId', 'slug', 'title', 'tagline',
+        'description', 'category', 'status', 'theme', 'startDate', 'endDate',
+        'timezone', 'locationType', 'venueName', 'city', 'streamUrl', 'coverImage',
+        'capacity', 'registeredCount', 'lastRegistrationId', 'tiers', 'speakers',
+        'agenda', 'customFields', 'createdAt', 'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'id', 'orgId', 'orgName', 'ownerId', 'slug', 'title', 'tagline',
+        'description', 'category', 'status', 'theme', 'startDate', 'endDate',
+        'timezone', 'locationType', 'venueName', 'city', 'streamUrl', 'coverImage',
+        'capacity', 'registeredCount', 'lastRegistrationId', 'tiers', 'speakers',
+        'agenda', 'customFields', 'createdAt', 'updatedAt'
+      ])
+      && isValidId(data.id)
+      && isValidId(data.orgId)
+      && data.orgName is string && data.orgName.size() >= 2 && data.orgName.size() <= 100
+      && data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128
+      && isValidSlug(data.slug) && data.slug.size() >= 3
+      && data.title is string && data.title.size() >= 3 && data.title.size() <= 140
+      && data.tagline is string && data.tagline.size() <= 220
+      && data.description is string && data.description.size() >= 10 && data.description.size() <= 4000
+      && data.category in ['Conference', 'Workshop', 'Meetup', 'Summit', 'Salon']
+      && data.status in ['draft', 'published', 'archived']
+      && data.theme in ['editorial', 'midnight', 'cobalt', 'botanical']
+      && data.startDate is string && data.startDate.size() >= 10 && data.startDate.size() <= 40
+      && data.endDate is string && data.endDate.size() >= 10 && data.endDate.size() <= 40
+      && data.timezone is string && data.timezone.size() >= 2 && data.timezone.size() <= 60
+      && data.locationType in ['in-person', 'online', 'hybrid']
+      && data.venueName is string && data.venueName.size() <= 160
+      && data.city is string && data.city.size() <= 100
+      && data.streamUrl is string && data.streamUrl.size() <= 300
+      && data.coverImage is string && data.coverImage.size() <= 300
+      && data.capacity is int && data.capacity >= 1 && data.capacity <= 50000
+      && data.registeredCount is int && data.registeredCount >= 0 && data.registeredCount <= 50000
+      && data.lastRegistrationId is string && data.lastRegistrationId.size() <= 80
+      && data.tiers is list && data.tiers.size() >= 1 && data.tiers.size() <= 6
+      && data.tiers[0] is map
+      && data.speakers is list && data.speakers.size() <= 12
+      && (data.speakers.size() == 0 || data.speakers[0] is map)
+      && data.agenda is list && data.agenda.size() <= 20
+      && (data.agenda.size() == 0 || data.agenda[0] is map)
+      && data.customFields is list && data.customFields.size() <= 8
+      && (data.customFields.size() == 0 || data.customFields[0] is map)
+      && data.createdAt is timestamp
+      && data.updatedAt is timestamp;
+    }
+
+    function isValidRegistration(data, eventId) {
+      return data.keys().hasAll([
+        'id', 'eventId', 'orgId', 'ownerId', 'attendeeUserId', 'ticketCode',
+        'fullName', 'email', 'organization', 'role', 'tierId', 'tierName',
+        'quantity', 'totalCents', 'notes', 'answers', 'status', 'checkedInAt',
+        'createdAt', 'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'id', 'eventId', 'orgId', 'ownerId', 'attendeeUserId', 'ticketCode',
+        'fullName', 'email', 'organization', 'role', 'tierId', 'tierName',
+        'quantity', 'totalCents', 'notes', 'answers', 'status', 'checkedInAt',
+        'createdAt', 'updatedAt'
+      ])
+      && isValidId(data.id)
+      && data.eventId == eventId
+      && isValidId(data.orgId)
+      && data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128
+      && data.attendeeUserId is string && data.attendeeUserId.size() <= 128
+      && data.ticketCode is string && data.ticketCode.size() == 10 && data.ticketCode.matches('^PAV-[A-Z0-9]{6}$')
+      && data.fullName is string && data.fullName.size() >= 2 && data.fullName.size() <= 100
+      && isValidEmail(data.email)
+      && data.organization is string && data.organization.size() <= 120
+      && data.role is string && data.role.size() <= 100
+      && data.tierId is string && data.tierId.size() >= 1 && data.tierId.size() <= 60
+      && data.tierName is string && data.tierName.size() >= 1 && data.tierName.size() <= 80
+      && data.quantity is int && data.quantity >= 1 && data.quantity <= 5
+      && data.totalCents is int && data.totalCents >= 0 && data.totalCents <= 10000000
+      && data.notes is string && data.notes.size() <= 500
+      && data.answers is map && data.answers.size() <= 8
+      && data.status in ['confirmed', 'checked_in', 'cancelled']
+      && data.checkedInAt is string && data.checkedInAt.size() <= 40
+      && data.createdAt is timestamp
+      && data.updatedAt is timestamp;
+    }
+
+    // -------------------------------------------------------------------------
+    // Collection: /organizations/{orgId}
+    // -------------------------------------------------------------------------
+    match /organizations/{orgId} {
+      allow get: if isValidId(orgId);
+      allow list: if resource.data.slug is string;
+
+      allow create: if isVerifiedUser()
+        && isValidId(orgId)
+        && isValidOrganization(incoming())
+        && incoming().id == orgId
+        && incoming().ownerId == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedUser()
+        && isValidId(orgId)
+        && isValidOrganization(incoming())
+        && existing().ownerId == request.auth.uid
+        && incoming().id == existing().id
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'name', 'slug', 'tagline', 'description', 'website', 'accentColor', 'updatedAt'
+        ]);
+
+      allow delete: if isVerifiedUser()
+        && isValidId(orgId)
+        && existing().ownerId == request.auth.uid;
+
+      // Private Organization Settings (PII Isolation)
+      match /private/{docId} {
+        allow get: if isSignedIn()
+          && docId == 'settings'
+          && get(/databases/$(database)/documents/organizations/$(orgId)).data.ownerId == request.auth.uid;
+        allow list: if false;
+
+        allow create: if isVerifiedUser()
+          && isValidId(orgId)
+          && docId == 'settings'
+          && isValidOrgPrivateSettings(incoming())
+          && incoming().ownerId == request.auth.uid
+          && incoming().updatedAt == request.time
+          && get(/databases/$(database)/documents/organizations/$(orgId)).data.ownerId == request.auth.uid;
+
+        allow update: if isVerifiedUser()
+          && isValidId(orgId)
+          && docId == 'settings'
+          && isValidOrgPrivateSettings(incoming())
+          && existing().ownerId == request.auth.uid
+          && incoming().ownerId == existing().ownerId
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['contactEmail', 'updatedAt'])
+          && get(/databases/$(database)/documents/organizations/$(orgId)).data.ownerId == request.auth.uid;
+
+        allow delete: if false;
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // Collection: /events/{eventId}
+    // -------------------------------------------------------------------------
+    match /events/{eventId} {
+      allow get: if isValidId(eventId)
+        && (resource.data.status == 'published' || (isSignedIn() && resource.data.ownerId == request.auth.uid));
+
+      allow list: if resource.data.status == 'published'
+        || (isSignedIn() && resource.data.ownerId == request.auth.uid);
+
+      allow create: if isVerifiedUser()
+        && isValidId(eventId)
+        && isValidEvent(incoming())
+        && incoming().id == eventId
+        && incoming().ownerId == request.auth.uid
+        && incoming().registeredCount == 0
+        && incoming().lastRegistrationId == ''
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && exists(/databases/$(database)/documents/organizations/$(incoming().orgId))
+        && get(/databases/$(database)/documents/organizations/$(incoming().orgId)).data.ownerId == request.auth.uid;
+
+      allow update: if isValidId(eventId)
+        && isValidEvent(incoming())
+        && existing().status != 'archived'
+        && incoming().id == existing().id
+        && incoming().orgId == existing().orgId
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          // Action 1: Organizer updates event details, status, tiers, agenda, speakers
+          (
+            isVerifiedUser()
+            && existing().ownerId == request.auth.uid
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'orgName', 'slug', 'title', 'tagline', 'description', 'category',
+              'status', 'theme', 'startDate', 'endDate', 'timezone', 'locationType',
+              'venueName', 'city', 'streamUrl', 'coverImage', 'capacity',
+              'registeredCount', 'tiers', 'speakers', 'agenda', 'customFields', 'updatedAt'
+            ])
+          )
+          ||
+          // Action 2: Atomic registration batch increments registeredCount with matching registration doc
+          (
+            existing().status == 'published'
+            && isValidId(incoming().lastRegistrationId)
+            && incoming().diff(existing()).affectedKeys().hasOnly(['registeredCount', 'lastRegistrationId', 'updatedAt'])
+            && incoming().registeredCount <= existing().capacity
+            && existsAfter(/databases/$(database)/documents/events/$(eventId)/registrations/$(incoming().lastRegistrationId))
+            && incoming().registeredCount == existing().registeredCount + getAfter(/databases/$(database)/documents/events/$(eventId)/registrations/$(incoming().lastRegistrationId)).data.quantity
+          )
+        );
+
+      allow delete: if isVerifiedUser()
+        && isValidId(eventId)
+        && existing().ownerId == request.auth.uid;
+
+      // -----------------------------------------------------------------------
+      // Subcollection: /events/{eventId}/registrations/{registrationId}
+      // -----------------------------------------------------------------------
+      match /registrations/{registrationId} {
+        allow get: if isValidId(eventId)
+          && isValidId(registrationId)
+          && isSignedIn()
+          && (
+            get(/databases/$(database)/documents/events/$(eventId)).data.ownerId == request.auth.uid
+            || resource.data.attendeeUserId == request.auth.uid
+          );
+
+        allow list: if isSignedIn()
+          && (
+            get(/databases/$(database)/documents/events/$(eventId)).data.ownerId == request.auth.uid
+            || resource.data.attendeeUserId == request.auth.uid
+          );
+
+        allow create: if isValidId(eventId)
+          && isValidId(registrationId)
+          && isValidRegistration(incoming(), eventId)
+          && incoming().id == registrationId
+          && incoming().status == 'confirmed'
+          && incoming().checkedInAt == ''
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && (
+            (isSignedIn() && incoming().attendeeUserId == request.auth.uid)
+            || (!isSignedIn() && incoming().attendeeUserId == '')
+          )
+          && exists(/databases/$(database)/documents/events/$(eventId))
+          && get(/databases/$(database)/documents/events/$(eventId)).data.status == 'published'
+          && incoming().orgId == get(/databases/$(database)/documents/events/$(eventId)).data.orgId
+          && incoming().ownerId == get(/databases/$(database)/documents/events/$(eventId)).data.ownerId;
+
+        allow update: if isValidId(eventId)
+          && isValidId(registrationId)
+          && isVerifiedUser()
+          && isValidRegistration(incoming(), eventId)
+          && existing().status != 'cancelled'
+          && incoming().id == existing().id
+          && incoming().eventId == existing().eventId
+          && incoming().orgId == existing().orgId
+          && incoming().ownerId == existing().ownerId
+          && incoming().attendeeUserId == existing().attendeeUserId
+          && incoming().ticketCode == existing().ticketCode
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && (
+            // Action 1: Organizer checks in, resets check-in, or cancels registration
+            (
+              get(/databases/$(database)/documents/events/$(eventId)).data.ownerId == request.auth.uid
+              && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'checkedInAt', 'updatedAt'])
+            )
+            ||
+            // Action 2: Authenticated attendee cancels their own registration
+            (
+              existing().attendeeUserId == request.auth.uid
+              && incoming().status == 'cancelled'
+              && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])
+            )
+          );
+
+        allow delete: if isVerifiedUser()
+          && isValidId(eventId)
+          && isValidId(registrationId)
+          && get(/databases/$(database)/documents/events/$(eventId)).data.ownerId == request.auth.uid;
+      }
+    }
+  }
+}

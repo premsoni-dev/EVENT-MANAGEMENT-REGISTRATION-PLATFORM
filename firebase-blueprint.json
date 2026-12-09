@@ -1,0 +1,375 @@
+{
+  "entities": {
+    "Organization": {
+      "title": "Organization",
+      "description": "Public profile for an event-hosting organization.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "slug": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "tagline": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 1200
+        },
+        "website": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "accentColor": {
+          "type": "string",
+          "enum": ["cobalt", "emerald", "charcoal", "amber"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "ownerId", "name", "slug", "tagline", "description", "website", "accentColor", "createdAt", "updatedAt"]
+    },
+    "OrganizationPrivateSettings": {
+      "title": "OrganizationPrivateSettings",
+      "description": "Private organizer contact settings isolated from public reads.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "contactEmail": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 160,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "contactEmail", "updatedAt"]
+    },
+    "Event": {
+      "title": "Event",
+      "description": "An event managed by an organization with an optional published landing page.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "orgId": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "orgName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "slug": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 100,
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 140
+        },
+        "tagline": {
+          "type": "string",
+          "maxLength": 220
+        },
+        "description": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 4000
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Conference", "Workshop", "Meetup", "Summit", "Salon"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["draft", "published", "archived"]
+        },
+        "theme": {
+          "type": "string",
+          "enum": ["editorial", "midnight", "cobalt", "botanical"]
+        },
+        "startDate": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 40
+        },
+        "endDate": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 40
+        },
+        "timezone": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "locationType": {
+          "type": "string",
+          "enum": ["in-person", "online", "hybrid"]
+        },
+        "venueName": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "city": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "streamUrl": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "coverImage": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "capacity": {
+          "type": "integer"
+        },
+        "registeredCount": {
+          "type": "integer"
+        },
+        "lastRegistrationId": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "tiers": {
+          "type": "array"
+        },
+        "speakers": {
+          "type": "array"
+        },
+        "agenda": {
+          "type": "array"
+        },
+        "customFields": {
+          "type": "array"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "orgId",
+        "orgName",
+        "ownerId",
+        "slug",
+        "title",
+        "tagline",
+        "description",
+        "category",
+        "status",
+        "theme",
+        "startDate",
+        "endDate",
+        "timezone",
+        "locationType",
+        "venueName",
+        "city",
+        "streamUrl",
+        "coverImage",
+        "capacity",
+        "registeredCount",
+        "lastRegistrationId",
+        "tiers",
+        "speakers",
+        "agenda",
+        "customFields",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Registration": {
+      "title": "Registration",
+      "description": "Attendee ticket registration record isolated under an event.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "eventId": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "orgId": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "attendeeUserId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "ticketCode": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^PAV-[A-Z0-9]{6}$"
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 160,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"
+        },
+        "organization": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "role": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "tierId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "tierName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "quantity": {
+          "type": "integer"
+        },
+        "totalCents": {
+          "type": "integer"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "answers": {
+          "type": "object"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["confirmed", "checked_in", "cancelled"]
+        },
+        "checkedInAt": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "eventId",
+        "orgId",
+        "ownerId",
+        "attendeeUserId",
+        "ticketCode",
+        "fullName",
+        "email",
+        "organization",
+        "role",
+        "tierId",
+        "tierName",
+        "quantity",
+        "totalCents",
+        "notes",
+        "answers",
+        "status",
+        "checkedInAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/organizations/{orgId}": {
+      "schema": { "$ref": "#/entities/Organization" },
+      "description": "Public organization profiles keyed by organization ID."
+    },
+    "/organizations/{orgId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/OrganizationPrivateSettings" },
+      "description": "Private organization contact settings readable only by the organization owner."
+    },
+    "/events/{eventId}": {
+      "schema": { "$ref": "#/entities/Event" },
+      "description": "Events belonging to an organization; published events are publicly readable."
+    },
+    "/events/{eventId}/registrations/{registrationId}": {
+      "schema": { "$ref": "#/entities/Registration" },
+      "description": "Attendee registration records isolated per event; readable only by event owner or the registered user."
+    }
+  }
+}
