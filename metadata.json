@@ -1,6 +1,0 @@
-{
-  "name": "Pavilion",
-  "description": "Event management and registration platform where organizations register, create events, publish landing pages, collect registrations, and manage attendees.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}

@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: [main, eventflow]
+  pull_request:
+
+jobs:
+  frontend:
+    name: Build frontend
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+
+  backend:
+    name: Smoke-test API
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install
+      - name: Start API and check login + public events
+        run: |
+          PORT=5000 node server.js &
+          sleep 2
+          curl -fsS http://localhost:5000/api/public/events > /dev/null
+          curl -fsS -X POST http://localhost:5000/api/orgs/login \
+            -H 'content-type: application/json' \
+            -d '{"email":"demo@org.com","password":"demo123"}' | grep -q token
+
+  docker:
+    name: Build Docker images
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose build
