@@ -2,7 +2,7 @@ name: Deploy to GitHub Pages
 
 on:
   push:
-    branches: [eventflow]
+    branches: [main, eventflow]
   workflow_dispatch:
 
 permissions:

@@ -178,7 +178,7 @@ curl -X POST http://localhost:5000/api/public/events/bengaluru-tech-ai-summit-20
 
 ```mermaid
 flowchart LR
-    P["💻 Push to eventflow"] --> CI["🧪 CI workflow"]
+    P["💻 Push to main"] --> CI["🧪 CI workflow"]
     CI --> F["Build frontend"]
     CI --> B["Smoke-test API"]
     CI --> K["Build Docker images"]

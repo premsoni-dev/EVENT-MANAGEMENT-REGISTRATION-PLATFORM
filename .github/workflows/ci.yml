@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [eventflow]
+    branches: [main, eventflow]
   pull_request:
 
 jobs:
