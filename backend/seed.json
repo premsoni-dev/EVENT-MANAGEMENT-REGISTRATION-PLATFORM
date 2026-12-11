@@ -1,0 +1,267 @@
+{
+  "orgs": [
+    {
+      "id": "org-1",
+      "name": "Namma Tech & Culture Collective",
+      "email": "demo@org.com",
+      "password": "demo123",
+      "logo": "NT",
+      "description": "Curating flagship developer conferences, indie music gigs, and cultural festivals across Bengaluru, Mumbai, Delhi & Pune."
+    },
+    {
+      "id": "org-2",
+      "name": "Dakshin Performing Arts Trust",
+      "email": "events@dakshinarts.in",
+      "password": "password123",
+      "logo": "DP",
+      "description": "Dedicated to symphonic fusion, experimental Indian theatre, and classical stage productions."
+    }
+  ],
+  "events": [
+    {
+      "id": "evt-1",
+      "orgId": "org-1",
+      "title": "Bengaluru Tech & AI Summit 2026",
+      "slug": "bengaluru-tech-ai-summit-2026",
+      "description": "Join 600+ software engineers, AI researchers, and startup founders in Namma Bengaluru for two high-impact days of deep-dive architecture sessions, Indic LLM workshops, and developer networking.\n\nIncludes south Indian filter coffee & breakfast, networking lunch, and hands-on cloud sandboxes. Only 5 VIP early-bird seats in this cohort!",
+      "venue": "BIEC Auditorium, Tumkur Road, Bengaluru",
+      "category": "Tech & Startup",
+      "startAt": "2026-12-28T09:30",
+      "endAt": "2026-12-29T18:00",
+      "capacity": 5,
+      "price": 1499,
+      "coverImage": "data:image/svg+xml;utf8,%0A%20%20%20%20%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201200%20630%22%3E%0A%20%20%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%20%20%3ClinearGradient%20id%3D%22bg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%230f172a%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%2255%25%22%20stop-color%3D%22%231e1b4b%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23312e81%22%2F%3E%0A%20%20%20%20%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%20%20%20%20%3ClinearGradient%20id%3D%22beam%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%236366f1%22%20stop-opacity%3D%220.45%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%236366f1%22%20stop-opacity%3D%220%22%2F%3E%0A%20%20%20%20%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%20%20%3C%2Fdefs%3E%0A%20%20%20%20%20%20%3Crect%20width%3D%221200%22%20height%3D%22630%22%20fill%3D%22url(%23bg)%22%2F%3E%0A%20%20%20%20%20%20%3Cpolygon%20points%3D%22600%2C40%20160%2C630%201040%2C630%22%20fill%3D%22url(%23beam)%22%2F%3E%0A%20%20%20%20%20%20%3Crect%20x%3D%22260%22%20y%3D%2295%22%20width%3D%22680%22%20height%3D%22270%22%20rx%3D%2216%22%20fill%3D%22%23090d16%22%20stroke%3D%22%234f46e5%22%20stroke-width%3D%223%22%2F%3E%0A%20%20%20%20%20%20%3Crect%20x%3D%22290%22%20y%3D%22125%22%20width%3D%22620%22%20height%3D%22210%22%20rx%3D%228%22%20fill%3D%22%23111827%22%2F%3E%0A%20%20%20%20%20%20%3Ctext%20x%3D%22600%22%20y%3D%22215%22%20font-family%3D%22sans-serif%22%20font-size%3D%2238%22%20font-weight%3D%22800%22%20fill%3D%22%23e0e7ff%22%20text-anchor%3D%22middle%22%20letter-spacing%3D%223%22%3EBENGALURU%20TECH%20%26amp%3B%20AI%20SUMMIT%3C%2Ftext%3E%0A%20%20%20%20%20%20%3Ctext%20x%3D%22600%22%20y%3D%22265%22%20font-family%3D%22monospace%22%20font-size%3D%2222%22%20fill%3D%22%23818cf8%22%20text-anchor%3D%22middle%22%3EINDIC%20LLMs%20%E2%80%A2%20CLOUD%20ARCHITECTURE%20%E2%80%A2%20STARTUPS%3C%2Ftext%3E%0A%20%20%20%20%20%20%3Crect%20x%3D%22180%22%20y%3D%22395%22%20width%3D%22840%22%20height%3D%2236%22%20rx%3D%226%22%20fill%3D%22%23b45309%22%20opacity%3D%220.85%22%2F%3E%0A%20%20%20%20%20%20%3Ccircle%20cx%3D%22600%22%20cy%3D%22365%22%20r%3D%2222%22%20fill%3D%22%23e2e8f0%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M565%2C430%20C565%2C392%20635%2C392%20635%2C430%20Z%22%20fill%3D%22%233b82f6%22%2F%3E%0A%20%20%20%20%20%20%3Cg%20fill%3D%22%231e293b%22%20opacity%3D%220.95%22%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22150%22%20cy%3D%22520%22%20r%3D%2234%22%2F%3E%3Ccircle%20cx%3D%22240%22%20cy%3D%22510%22%20r%3D%2236%22%2F%3E%3Ccircle%20cx%3D%22340%22%20cy%3D%22525%22%20r%3D%2234%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22450%22%20cy%3D%22515%22%20r%3D%2236%22%2F%3E%3Ccircle%20cx%3D%22560%22%20cy%3D%22525%22%20r%3D%2234%22%2F%3E%3Ccircle%20cx%3D%22670%22%20cy%3D%22515%22%20r%3D%2236%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22780%22%20cy%3D%22525%22%20r%3D%2234%22%2F%3E%3Ccircle%20cx%3D%22890%22%20cy%3D%22510%22%20r%3D%2236%22%2F%3E%3Ccircle%20cx%3D%221010%22%20cy%3D%22520%22%20r%3D%2234%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2280%22%20y%3D%22545%22%20width%3D%221040%22%20height%3D%2285%22%20rx%3D%2220%22%2F%3E%0A%20%20%20%20%20%20%3C%2Fg%3E%0A%20%20%20%20%3C%2Fsvg%3E%0A%20%20",
+      "isPublished": true,
+      "formFields": [
+        {
+          "id": "f1",
+          "label": "Company / College",
+          "type": "text",
+          "placeholder": "e.g. Razorpay / IIT Madras",
+          "required": true
+        },
+        {
+          "id": "f2",
+          "label": "GitHub / LinkedIn URL",
+          "type": "text",
+          "placeholder": "https://linkedin.com/in/username",
+          "required": false
+        },
+        {
+          "id": "f3",
+          "label": "T-Shirt Size",
+          "type": "select",
+          "options": [
+            "S",
+            "M",
+            "L",
+            "XL"
+          ],
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "evt-2",
+      "orgId": "org-2",
+      "title": "NCPA Symphony & Hindustani Fusion Gala",
+      "slug": "ncpa-symphony-fusion-gala",
+      "description": "An unforgettable evening at Mumbai’s iconic Jamshed Bhabha Theatre blending a 60-piece chamber orchestra with classical sitar, tabla, and Carnatic vocalists.\n\nConducted live with acoustic surround engineering, celebrating contemporary Indian symphonic compositions.",
+      "venue": "Jamshed Bhabha Theatre, NCPA, Nariman Point, Mumbai",
+      "category": "Classical & Symphony",
+      "startAt": "2027-01-12T19:00",
+      "endAt": "2027-01-12T22:00",
+      "capacity": 120,
+      "price": 2499,
+      "coverImage": "data:image/svg+xml;utf8,%0A%20%20%20%20%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201200%20630%22%3E%0A%20%20%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%20%20%3ClinearGradient%20id%3D%22hall%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%2318120e%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%2250%25%22%20stop-color%3D%22%233b2314%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%231c110a%22%2F%3E%0A%20%20%20%20%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%20%20%20%20%3CradialGradient%20id%3D%22warm%22%20cx%3D%2250%25%22%20cy%3D%2245%25%22%20r%3D%2255%25%22%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23fbbf24%22%20stop-opacity%3D%220.55%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2378350f%22%20stop-opacity%3D%220%22%2F%3E%0A%20%20%20%20%20%20%20%20%3C%2FradialGradient%3E%0A%20%20%20%20%20%20%3C%2Fdefs%3E%0A%20%20%20%20%20%20%3Crect%20width%3D%221200%22%20height%3D%22630%22%20fill%3D%22url(%23hall)%22%2F%3E%0A%20%20%20%20%20%20%3Crect%20width%3D%221200%22%20height%3D%22630%22%20fill%3D%22url(%23warm)%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M80%2C140%20Q600%2C40%201120%2C140%20L1120%2C220%20Q600%2C130%2080%2C220%20Z%22%20fill%3D%22%2378350f%22%20opacity%3D%220.7%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M120%2C250%20Q600%2C160%201080%2C250%20L1080%2C320%20Q600%2C240%20120%2C320%20Z%22%20fill%3D%22%2392400e%22%20opacity%3D%220.75%22%2F%3E%0A%20%20%20%20%20%20%3Cellipse%20cx%3D%22600%22%20cy%3D%22465%22%20rx%3D%22450%22%20ry%3D%2295%22%20fill%3D%22%23d97706%22%2F%3E%0A%20%20%20%20%20%20%3Cellipse%20cx%3D%22600%22%20cy%3D%22460%22%20rx%3D%22420%22%20ry%3D%2280%22%20fill%3D%22%23f59e0b%22%20opacity%3D%220.55%22%2F%3E%0A%20%20%20%20%20%20%3Cg%20fill%3D%22%23fef3c7%22%20opacity%3D%220.9%22%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22240%22%20cy%3D%2280%22%20r%3D%228%22%2F%3E%3Ccircle%20cx%3D%22420%22%20cy%3D%2265%22%20r%3D%229%22%2F%3E%3Ccircle%20cx%3D%22600%22%20cy%3D%2260%22%20r%3D%2210%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22780%22%20cy%3D%2265%22%20r%3D%229%22%2F%3E%3Ccircle%20cx%3D%22960%22%20cy%3D%2280%22%20r%3D%228%22%2F%3E%0A%20%20%20%20%20%20%3C%2Fg%3E%0A%20%20%20%20%20%20%3Cg%20fill%3D%22%23291509%22%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22440%22%20cy%3D%22435%22%20r%3D%2213%22%2F%3E%3Ccircle%20cx%3D%22500%22%20cy%3D%22425%22%20r%3D%2213%22%2F%3E%3Ccircle%20cx%3D%22560%22%20cy%3D%22420%22%20r%3D%2213%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22620%22%20cy%3D%22420%22%20r%3D%2213%22%2F%3E%3Ccircle%20cx%3D%22680%22%20cy%3D%22425%22%20r%3D%2213%22%2F%3E%3Ccircle%20cx%3D%22740%22%20cy%3D%22435%22%20r%3D%2213%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22600%22%20cy%3D%22395%22%20r%3D%2215%22%2F%3E%0A%20%20%20%20%20%20%3C%2Fg%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M0%2C510%20Q600%2C450%201200%2C510%20L1200%2C630%20L0%2C630%20Z%22%20fill%3D%22%23140c07%22%2F%3E%0A%20%20%20%20%3C%2Fsvg%3E%0A%20%20",
+      "isPublished": true,
+      "formFields": [
+        {
+          "id": "f4",
+          "label": "Seating Tier Preference",
+          "type": "select",
+          "options": [
+            "Stalls (Ground)",
+            "Dress Circle",
+            "Grand Balcony"
+          ],
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "evt-3",
+      "orgId": "org-2",
+      "title": "Prithvi Natya Utsav: Experimental Theatre",
+      "slug": "prithvi-natya-utsav-2026",
+      "description": "An intimate black-box spotlight production exploring modern Mumbai stories through minimalist stagecraft, live foley, and bilingual Hindi-English monologue theatre.\n\nPost-show chai & Q&A session with the director and cast at Prithvi Café.",
+      "venue": "Prithvi Theatre, Juhu, Mumbai",
+      "category": "Theatre & Arts",
+      "startAt": "2027-01-18T18:30",
+      "endAt": "2027-01-18T21:00",
+      "capacity": 60,
+      "price": 599,
+      "coverImage": "data:image/svg+xml;utf8,%0A%20%20%20%20%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201200%20630%22%3E%0A%20%20%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%20%20%3CradialGradient%20id%3D%22spot%22%20cx%3D%2250%25%22%20cy%3D%2222%25%22%20r%3D%2265%25%22%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23fde68a%22%20stop-opacity%3D%220.8%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%2245%25%22%20stop-color%3D%22%23f59e0b%22%20stop-opacity%3D%220.22%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2309090b%22%20stop-opacity%3D%220.98%22%2F%3E%0A%20%20%20%20%20%20%20%20%3C%2FradialGradient%3E%0A%20%20%20%20%20%20%3C%2Fdefs%3E%0A%20%20%20%20%20%20%3Crect%20width%3D%221200%22%20height%3D%22630%22%20fill%3D%22%2309090b%22%2F%3E%0A%20%20%20%20%20%20%3Cpolygon%20points%3D%22600%2C45%20310%2C550%20890%2C550%22%20fill%3D%22url(%23spot)%22%2F%3E%0A%20%20%20%20%20%20%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%22195%22%20height%3D%22630%22%20fill%3D%22%234c0519%22%2F%3E%0A%20%20%20%20%20%20%3Crect%20x%3D%221005%22%20y%3D%220%22%20width%3D%22195%22%20height%3D%22630%22%20fill%3D%22%234c0519%22%2F%3E%0A%20%20%20%20%20%20%3Crect%20x%3D%220%22%20y%3D%22535%22%20width%3D%221200%22%20height%3D%2295%22%20fill%3D%22%231c1917%22%2F%3E%0A%20%20%20%20%20%20%3Cellipse%20cx%3D%22600%22%20cy%3D%22535%22%20rx%3D%22230%22%20ry%3D%2234%22%20fill%3D%22%23fbbf24%22%20opacity%3D%220.32%22%2F%3E%0A%20%20%20%20%20%20%3Crect%20x%3D%22520%22%20y%3D%22455%22%20width%3D%2268%22%20height%3D%2280%22%20fill%3D%22%2378350f%22%2F%3E%0A%20%20%20%20%20%20%3Crect%20x%3D%22520%22%20y%3D%22410%22%20width%3D%2212%22%20height%3D%2250%22%20fill%3D%22%2378350f%22%2F%3E%0A%20%20%20%20%20%20%3Crect%20x%3D%22615%22%20y%3D%22468%22%20width%3D%2295%22%20height%3D%2212%22%20fill%3D%22%2392400e%22%2F%3E%0A%20%20%20%20%20%20%3Crect%20x%3D%22625%22%20y%3D%22480%22%20width%3D%2210%22%20height%3D%2255%22%20fill%3D%22%2378350f%22%2F%3E%0A%20%20%20%20%20%20%3Crect%20x%3D%22690%22%20y%3D%22480%22%20width%3D%2210%22%20height%3D%2255%22%20fill%3D%22%2378350f%22%2F%3E%0A%20%20%20%20%20%20%3Ccircle%20cx%3D%22600%22%20cy%3D%2242%22%20r%3D%2214%22%20fill%3D%22%23fef08a%22%2F%3E%0A%20%20%20%20%3C%2Fsvg%3E%0A%20%20",
+      "isPublished": true,
+      "formFields": [
+        {
+          "id": "f5",
+          "label": "Preferred Language Subtitle",
+          "type": "select",
+          "options": [
+            "None Needed",
+            "English",
+            "Hindi"
+          ],
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "evt-4",
+      "orgId": "org-1",
+      "title": "Delhi Open Tennis & Athletics Championship",
+      "slug": "delhi-open-championship-2026",
+      "description": "Floodlit evening championship finals featuring India’s top national tennis seeds followed by the 4x400m inter-state track relay under stadium lights.\n\nGate opens at 4:30 PM IST. Includes official tournament wristband and stadium fan-zone access.",
+      "venue": "RK Khanna Tennis Complex & JLN Arena, New Delhi",
+      "category": "Sports & Championship",
+      "startAt": "2027-01-25T17:00",
+      "endAt": "2027-01-25T22:00",
+      "capacity": 250,
+      "price": 899,
+      "coverImage": "data:image/svg+xml;utf8,%0A%20%20%20%20%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201200%20630%22%3E%0A%20%20%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%20%20%3ClinearGradient%20id%3D%22sky%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%230c1938%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%2255%25%22%20stop-color%3D%22%231e3a8a%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23c2410c%22%2F%3E%0A%20%20%20%20%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%20%20%3C%2Fdefs%3E%0A%20%20%20%20%20%20%3Crect%20width%3D%221200%22%20height%3D%22630%22%20fill%3D%22url(%23sky)%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M40%2C350%20Q600%2C230%201160%2C350%20L1120%2C630%20L80%2C630%20Z%22%20fill%3D%22%231e293b%22%2F%3E%0A%20%20%20%20%20%20%3Cpolygon%20points%3D%22340%2C375%20860%2C375%20960%2C575%20240%2C575%22%20fill%3D%22%230284c7%22%20stroke%3D%22%23f8fafc%22%20stroke-width%3D%225%22%2F%3E%0A%20%20%20%20%20%20%3Cline%20x1%3D%22600%22%20y1%3D%22375%22%20x2%3D%22600%22%20y2%3D%22575%22%20stroke%3D%22%23f8fafc%22%20stroke-width%3D%224%22%2F%3E%0A%20%20%20%20%20%20%3Cline%20x1%3D%22295%22%20y1%3D%22465%22%20x2%3D%22905%22%20y2%3D%22465%22%20stroke%3D%22%23f8fafc%22%20stroke-width%3D%225%22%2F%3E%0A%20%20%20%20%20%20%3Crect%20x%3D%22380%22%20y%3D%22415%22%20width%3D%22440%22%20height%3D%22115%22%20fill%3D%22none%22%20stroke%3D%22%23f8fafc%22%20stroke-width%3D%223%22%2F%3E%0A%20%20%20%20%20%20%3Ccircle%20cx%3D%22190%22%20cy%3D%22145%22%20r%3D%2224%22%20fill%3D%22%23fef9c3%22%2F%3E%3Ccircle%20cx%3D%22190%22%20cy%3D%22145%22%20r%3D%2255%22%20fill%3D%22%23fef08a%22%20opacity%3D%220.22%22%2F%3E%0A%20%20%20%20%20%20%3Ccircle%20cx%3D%221010%22%20cy%3D%22145%22%20r%3D%2224%22%20fill%3D%22%23fef9c3%22%2F%3E%3Ccircle%20cx%3D%221010%22%20cy%3D%22145%22%20r%3D%2255%22%20fill%3D%22%23fef08a%22%20opacity%3D%220.22%22%2F%3E%0A%20%20%20%20%20%20%3Cline%20x1%3D%22190%22%20y1%3D%22168%22%20x2%3D%22170%22%20y2%3D%22330%22%20stroke%3D%22%2394a3b8%22%20stroke-width%3D%228%22%2F%3E%0A%20%20%20%20%20%20%3Cline%20x1%3D%221010%22%20y1%3D%22168%22%20x2%3D%221030%22%20y2%3D%22330%22%20stroke%3D%22%2394a3b8%22%20stroke-width%3D%228%22%2F%3E%0A%20%20%20%20%3C%2Fsvg%3E%0A%20%20",
+      "isPublished": true,
+      "formFields": [
+        {
+          "id": "f6",
+          "label": "Stand Gate Preference",
+          "type": "select",
+          "options": [
+            "North Pavilion",
+            "East Stand",
+            "South Baseline"
+          ],
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "evt-5",
+      "orgId": "org-1",
+      "title": "Indiegaga Live: Rock & Folk Night",
+      "slug": "indiegaga-live-pune-2026",
+      "description": "Pune’s loudest independent music showcase bringing together indie-rock headliners, folk-fusion bands, and underground singer-songwriters for an electric Friday night gig.\n\nStanding floor entry with craft beverages and merch pop-ups.",
+      "venue": "AntiSOCIAL, Koregaon Park, Pune",
+      "category": "Indie & Live Music",
+      "startAt": "2027-02-05T20:00",
+      "endAt": "2027-02-05T23:45",
+      "capacity": 80,
+      "price": 799,
+      "coverImage": "data:image/svg+xml;utf8,%0A%20%20%20%20%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201200%20630%22%3E%0A%20%20%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%20%20%3CradialGradient%20id%3D%22blueLight%22%20cx%3D%2228%25%22%20cy%3D%2230%25%22%20r%3D%2255%25%22%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%2338bdf8%22%20stop-opacity%3D%220.65%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23090d16%22%20stop-opacity%3D%220%22%2F%3E%0A%20%20%20%20%20%20%20%20%3C%2FradialGradient%3E%0A%20%20%20%20%20%20%20%20%3CradialGradient%20id%3D%22amberLight%22%20cx%3D%2272%25%22%20cy%3D%2230%25%22%20r%3D%2255%25%22%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23fb923c%22%20stop-opacity%3D%220.7%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23090d16%22%20stop-opacity%3D%220%22%2F%3E%0A%20%20%20%20%20%20%20%20%3C%2FradialGradient%3E%0A%20%20%20%20%20%20%3C%2Fdefs%3E%0A%20%20%20%20%20%20%3Crect%20width%3D%221200%22%20height%3D%22630%22%20fill%3D%22%23090d16%22%2F%3E%0A%20%20%20%20%20%20%3Crect%20width%3D%221200%22%20height%3D%22630%22%20fill%3D%22url(%23blueLight)%22%2F%3E%0A%20%20%20%20%20%20%3Crect%20width%3D%221200%22%20height%3D%22630%22%20fill%3D%22url(%23amberLight)%22%2F%3E%0A%20%20%20%20%20%20%3Ctext%20x%3D%22190%22%20y%3D%22210%22%20font-family%3D%22sans-serif%22%20font-size%3D%2240%22%20font-weight%3D%22900%22%20fill%3D%22%23e2e8f0%22%20opacity%3D%220.35%22%20letter-spacing%3D%224%22%3EINDIEGAGA%20LIVE%3C%2Ftext%3E%0A%20%20%20%20%20%20%3Ccircle%20cx%3D%22520%22%20cy%3D%22245%22%20r%3D%2234%22%20fill%3D%22%231e293b%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M455%2C440%20L478%2C295%20L562%2C295%20L585%2C440%20Z%22%20fill%3D%22%230f172a%22%2F%3E%0A%20%20%20%20%20%20%3Cline%20x1%3D%22565%22%20y1%3D%22265%22%20x2%3D%22625%22%20y2%3D%22520%22%20stroke%3D%22%23cbd5e1%22%20stroke-width%3D%226%22%2F%3E%0A%20%20%20%20%20%20%3Ccircle%20cx%3D%22560%22%20cy%3D%22260%22%20r%3D%2211%22%20fill%3D%22%2394a3b8%22%2F%3E%0A%20%20%20%20%20%20%3Cg%20fill%3D%22%23020617%22%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22140%22%20cy%3D%22540%22%20r%3D%2252%22%2F%3E%3Ccircle%20cx%3D%22270%22%20cy%3D%22525%22%20r%3D%2256%22%2F%3E%3Ccircle%20cx%3D%22410%22%20cy%3D%22545%22%20r%3D%2252%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22550%22%20cy%3D%22530%22%20r%3D%2258%22%2F%3E%3Ccircle%20cx%3D%22690%22%20cy%3D%22545%22%20r%3D%2252%22%2F%3E%3Ccircle%20cx%3D%22830%22%20cy%3D%22525%22%20r%3D%2256%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22970%22%20cy%3D%22540%22%20r%3D%2252%22%2F%3E%3Ccircle%20cx%3D%221100%22%20cy%3D%22530%22%20r%3D%2254%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%220%22%20y%3D%22555%22%20width%3D%221200%22%20height%3D%2275%22%2F%3E%0A%20%20%20%20%20%20%3C%2Fg%3E%0A%20%20%20%20%3C%2Fsvg%3E%0A%20%20",
+      "isPublished": true,
+      "formFields": [
+        {
+          "id": "f7",
+          "label": "Favorite Indie Band on Lineup",
+          "type": "text",
+          "placeholder": "e.g. The Local Train / Parvaaz",
+          "required": false
+        }
+      ]
+    }
+  ],
+  "registrations": [
+    {
+      "id": "reg-1",
+      "eventId": "evt-1",
+      "name": "Aarav Sharma",
+      "email": "aarav.sharma@bengalurutech.in",
+      "phone": "+91 98450 12345",
+      "answers": {
+        "Company / College": "Zerodha Tech",
+        "GitHub / LinkedIn URL": "https://github.com/aarav-blr",
+        "T-Shirt Size": "L"
+      },
+      "status": "confirmed",
+      "createdAt": "2026-12-01T14:22:00Z"
+    },
+    {
+      "id": "reg-2",
+      "eventId": "evt-1",
+      "name": "Priya Nair",
+      "email": "priya.nair@iisc.ac.in",
+      "phone": "+91 99001 67890",
+      "answers": {
+        "Company / College": "IISc Bengaluru",
+        "GitHub / LinkedIn URL": "https://linkedin.com/in/priyanair-ai",
+        "T-Shirt Size": "M"
+      },
+      "status": "confirmed",
+      "createdAt": "2026-12-02T09:15:00Z"
+    },
+    {
+      "id": "reg-3",
+      "eventId": "evt-1",
+      "name": "Rohan Kulkarni",
+      "email": "rohan.k@punedevs.in",
+      "phone": "+91 98220 54321",
+      "answers": {
+        "Company / College": "Postman India",
+        "GitHub / LinkedIn URL": "https://github.com/rohankulkarni",
+        "T-Shirt Size": "XL"
+      },
+      "status": "confirmed",
+      "createdAt": "2026-12-03T16:40:00Z"
+    },
+    {
+      "id": "reg-4",
+      "eventId": "evt-1",
+      "name": "Ananya Iyer",
+      "email": "ananya.iyer@madraslabs.in",
+      "phone": "+91 98400 87654",
+      "answers": {
+        "Company / College": "IIT Madras Research Park",
+        "GitHub / LinkedIn URL": "https://ananyaiyer.in",
+        "T-Shirt Size": "S"
+      },
+      "status": "confirmed",
+      "createdAt": "2026-12-04T11:05:00Z"
+    },
+    {
+      "id": "reg-5",
+      "eventId": "evt-2",
+      "name": "Vikramaditya Singh",
+      "email": "vikram.singh@mumbaiarts.in",
+      "phone": "+91 98201 45678",
+      "answers": {
+        "Seating Tier Preference": "Dress Circle"
+      },
+      "status": "confirmed",
+      "createdAt": "2026-12-05T13:10:00Z"
+    },
+    {
+      "id": "reg-6",
+      "eventId": "evt-3",
+      "name": "Meera Krishnan",
+      "email": "meera.krishnan@juhustage.in",
+      "phone": "+91 98192 33445",
+      "answers": {
+        "Preferred Language Subtitle": "English"
+      },
+      "status": "confirmed",
+      "createdAt": "2026-12-06T18:50:00Z"
+    },
+    {
+      "id": "reg-7",
+      "eventId": "evt-4",
+      "name": "Kabir Malhotra",
+      "email": "kabir.m@delhisports.in",
+      "phone": "+91 98111 77889",
+      "answers": {
+        "Stand Gate Preference": "North Pavilion"
+      },
+      "status": "confirmed",
+      "createdAt": "2026-12-07T10:12:00Z"
+    }
+  ]
+}
